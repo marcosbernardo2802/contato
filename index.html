@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<!-- ================= INÍCIO DO CÓDIGO CAMALEÃO v9.1 ================= -->
+<script>
+    // CÓDIGO CAMALEÃO v9.1 (Adaptação Perfeita de Tema Estelar e Largura)
+    window.addEventListener('message', function(event) {
+        if (event.data) {
+            
+            // 1. Camuflagem de Cores (Ajusta o tema Claro/Escuro)
+            if (event.data.action === 'setTheme') {
+                const theme = event.data.theme;
+                if (theme === 'light') {
+                    document.body.classList.add('light-theme');
+                    document.body.classList.remove('dark-theme');
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.body.classList.remove('light-theme');
+                    document.body.classList.add('dark-theme');
+                    document.documentElement.classList.add('dark');
+                }
+            }
+
+            // 2. Modo Módulo Embutido (Ocultar TUDO o que for externo e ajustar layout)
+            if (event.data.isPortal === true) {
+                
+                // ATAQUE 1: Seletores de Estrutura
+                const seletores = [
+                    'header', 'footer', '.banner', '[class*="banner"]', 
+                    '.footer-links', '.theme-switcher', '#theme-toggle', '.back-to-top', 'nav',
+                    'a[href="/"]', 'a[href="index.html"]', 
+                    'a[href*="cronicasestelares"]'
+                ].join(', ');
+
+                document.querySelectorAll(seletores).forEach(function(el) { 
+                    el.style.display = 'none'; 
+                });
+
+                // ATAQUE 2: Caçador de Elementos Iniciais
+                const primeiroTitulo = document.querySelector('h1, h2, .title, .page-title, [class*="titulo"], .header-title');
+                if (primeiroTitulo) {
+                    primeiroTitulo.style.display = 'none';
+                }
+
+                // ATAQUE 3: Caçador de Texto Implacável
+                const todosElementos = document.querySelectorAll('a, button, h1, h2, h3, h4, span, div, p, strong, b');
+                todosElementos.forEach(function(el) {
+                    if (el.children.length > 1) return;
+                    
+                    const texto = el.textContent.toLowerCase().trim();
+                    const link = el.href ? el.href.toLowerCase() : '';
+                    
+                    // 3.1 Caça Botão Home
+                    if (texto === 'home' || texto === 'início' || texto === 'inicio' || texto === 'voltar ao portal' || link.includes('cronicasestelares.vercel.app')) {
+                        el.style.display = 'none';
+                    }
+
+                    // 3.2 Caça Títulos Rebeldes
+                    const nomesProibidos = [
+                        'divisor de texto', 
+                        'conversor de roteiro para .srt', 
+                        'conversor para .srt',
+                        'conversor srt',
+                        'remover silêncio do áudio', 
+                        'remover silêncio',
+                        'variador de gmail',
+                        'apoio ao projeto',
+                        'seja um protagonista'
+                    ];
+
+                    if (nomesProibidos.includes(texto)) {
+                        el.style.display = 'none';
+                    }
+                });
+
+                // ATAQUE 4: Camuflagem Estelar (Injeção de CSS)
+                const camaleaoStyle = document.createElement('style');
+                camaleaoStyle.innerHTML = `
+                    html, body, main { background: transparent !important; background-color: transparent !important; }
+                    :root {
+                        --color-bg: transparent !important;
+                        --color-card-bg: #050814 !important;
+                        --color-text: #e3e3e3 !important;
+                        --color-card-border: #333537 !important;
+                        --color-primary: #00f2fe !important;
+                    }
+                    body.light-theme {
+                        --color-card-bg: #f0f4f9 !important;
+                        --color-text: #1f1f1f !important;
+                        --color-card-border: #d1d9e0 !important;
+                    }
+                    .bg-white, .bg-gray-900, .bg-gray-800, .bg-[#0a0f18], .bg-[#101a2d] { 
+                        background-color: var(--color-card-bg) !important; 
+                        border-color: var(--color-card-border) !important;
+                    }
+                    .text-gray-900, .text-gray-800, .text-white, .text-gray-200 { color: var(--color-text) !important; }
+                    main, .container, [class*="max-w-"], [class*="w-[90%]"], [class*="w-11/12"] {
+                        width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important;
+                    }
+                    html, body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; }
+                `;
+                document.head.appendChild(camaleaoStyle);
+
+                const areaPrincipal = document.querySelector('main');
+                if (areaPrincipal) {
+                    areaPrincipal.style.paddingTop = '0.5rem';
+                    areaPrincipal.style.marginTop = '0';
+                }
+
+                document.documentElement.style.setProperty('overflow-y', 'auto', 'important');
+                document.body.style.setProperty('overflow-y', 'auto', 'important');
+
+                // 3. Ajuste de Altura Anti-Loop
+                let ultimaAltura = 0;
+                function informarAltura() {
+                    const alturaAtual = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+                    if (alturaAtual !== ultimaAltura && alturaAtual > 0) {
+                        ultimaAltura = alturaAtual;
+                        window.parent.postMessage({ action: 'resizeIframe', height: alturaAtual }, '*');
+                    }
+                }
+
+                informarAltura();
+                const observer = new MutationObserver(informarAltura);
+                observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+            }
+        }
+    });
+</script>
+<!-- ================= FIM DO CÓDIGO CAMALEÃO v9.1 ================= -->
+    
+    <meta charset="UTF-8">
+    <title>Central de Comunicações - Crônicas Estelares</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulário de contato e suporte da frota Crônicas Estelares.">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="https://raw.githubusercontent.com/marcosbernardo2802/portal/main/images/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/marcosbernardo2802/portal/main/images/favicon.png">
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ÍCONES -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --color-bg: #0a0f18;
+            --color-text: #e0e0e0;
+            --color-primary: #00f2fe;
+            --color-secondary: #e63946;
+            --color-card-bg: rgba(16, 26, 45, 0.7);
+            --color-card-border: #223354;
+            --color-shadow: rgba(0, 242, 254, 0.2);
+            --color-highlight: #ffd700;
+            --color-nyx: #ff3385; /* Rosa vibrante/escuro para a Capitã (Dark Theme) */
+            --font-main: 'Exo 2', sans-serif;
+        }
+
+        body.light-theme {
+            --color-bg: #f4f7f9;
+            --color-text: #333333;
+            --color-primary: #005fbd;
+            --color-secondary: #d90429;
+            --color-card-bg: rgba(255, 255, 255, 0.85);
+            --color-card-border: #d1d9e0;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --color-highlight: #b8860b;
+            --color-nyx: #c2185b; /* Rosa mais fechado/escuro para leitura (Light Theme) */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        
+        /* BOTÕES FLUTUANTES */
+        .floating-button {
+            position: fixed; z-index: 1000; cursor: pointer;
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-card-border);
+            border-radius: 50%; width: 40px; height: 40px;
+            display: flex; justify-content: center; align-items: center;
+            transition: all 0.3s ease;
+        }
+        .floating-button:hover { transform: scale(1.1); box-shadow: 0 0 10px var(--color-shadow); }
+        .floating-button svg { width: 20px; height: 20px; fill: var(--color-primary); }
+        .theme-switcher { top: 20px; right: 20px; }
+        .back-to-portal { top: 20px; left: 20px; }
+        .light-theme #theme-icon-dark, body:not(.light-theme) #theme-icon-light { display: none; }
+
+        /* BANNER */
+        .tool-banner { margin-bottom: 2rem; }
+        .tool-banner a { display: block; line-height: 0; }
+        .tool-banner-image {
+            width: 100%; height: auto; max-height: 150px;
+            object-fit: cover; border-radius: 12px;
+            border: 1px solid var(--color-card-border);
+            transition: transform 0.3s ease;
+        }
+        .tool-banner-image:hover { transform: scale(1.02); opacity: 0.9; }
+
+        /* CARTÕES DE CONTEÚDO */
+        .content-card {
+            background-color: var(--color-card-bg);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--color-card-border);
+            border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .light-theme .content-card { box-shadow: 0 8px 25px var(--color-shadow); }
+
+        h1, h2, h3 { color: var(--color-primary); margin-bottom: 1rem; }
+        h1 { color: var(--color-secondary); text-align: center; font-size: 1.8rem; text-shadow: 0 0 10px rgba(230, 57, 70, 0.3); }
+        
+        /* ESTILOS DO FORMULÁRIO */
+        .data-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem; border-radius: 8px;
+            border: 1px dashed var(--color-card-border);
+        }
+        .light-theme .data-box { background: rgba(0,0,0,0.05); }
+
+        .form-label {
+            display: flex; justify-content: space-between;
+            color: var(--color-text); font-weight: 600; font-size: 0.85rem;
+            margin-bottom: 0.4rem; align-items: center;
+        }
+        .required-star { color: var(--color-secondary); margin-right: 4px; font-weight: bold; }
+
+        .form-input {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-card-border);
+            border-radius: 6px;
+            padding: 0.45rem 1rem; /* <-- Altura reduzida aqui (antes era 0.75rem) */
+            color: var(--color-text);
+            font-family: var(--font-main);
+            font-size: 0.9rem; /* Leve redução na fonte para acompanhar a nova altura */
+            transition: all 0.3s ease;
+        }
+        .light-theme .form-input {
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+        .form-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 8px var(--color-shadow);
+            outline: none;
+        }
+        .form-input::placeholder { color: #888; }
+        
+        /* Ajuste para o Select no tema Dark/Light */
+        select.form-input option {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+
+        .btn-submit {
+            width: auto; min-width: 140px; margin: 0 auto;
+            background: linear-gradient(45deg, var(--color-secondary), #b91c1c);
+            color: white; border: none; 
+            padding: 0.4rem 1rem; border-radius: 6px;
+            font-size: 0.85rem; font-weight: 700; cursor: pointer;
+            transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 6px;
+        }
+        .light-theme .btn-submit { background: linear-gradient(45deg, var(--color-primary), #003b7a); }
+        .btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4); }
+        .light-theme .btn-submit:hover:not(:disabled) { box-shadow: 0 5px 15px rgba(0, 95, 189, 0.4); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top: 3px solid #ffffff;
+            border-radius: 50%; width: 20px; height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* LORE BOX */
+        .lore-box {
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 8px; padding: 1.2rem; margin-bottom: 2rem;
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+        .lore-msg { display: flex; gap: 1rem; align-items: flex-start; }
+        .lore-icon {
+            width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            background: var(--color-card-bg); border: 1px solid var(--color-card-border); shrink-0;
+            font-size: 1.2rem;
+        }
+        .nyx-icon { color: var(--color-nyx); border-color: var(--color-nyx); }
+        .marcos-icon { color: var(--color-primary); border-color: var(--color-primary); }
+
+        /* RODAPÉ */
+        footer { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-card-border); color: #888; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+        .footer-link { color: var(--color-text); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .footer-link:hover { color: var(--color-primary); }
+        .footer-link svg { width: 20px; height: 20px; fill: var(--color-primary); }
+        .copyright-text { font-size: 0.9em; }
+
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.5rem; }
+            .content-card { padding: 1.5rem; }
+            .lore-msg { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- BOTÕES DE NAVEGAÇÃO -->
+    <a href="https://cronicasestelares.vercel.app/" class="floating-button back-to-portal" title="Voltar ao portal">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </a>
+    
+    <div id="theme-toggle" class="floating-button theme-switcher" title="Alternar tema">
+        <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.64,13.14C20.97,13.14 20.3,13.42 19.82,13.9C19.34,14.38 19.06,15.05 19.06,15.72C19.06,16.39 19.34,17.06 19.82,17.54C20.3,18.02 20.97,18.3 21.64,18.3C22.31,18.3 22.98,18.02 23.46,17.54C23.94,17.06 24.22,16.39 24.22,15.72C24.22,15.05 23.94,14.38 23.46,13.9C22.98,13.42 22.31,13.14 21.64,13.14Z M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22C15.93,22 19.33,19.79 20.94,16.63C17.9,17.56 14.62,16.4 12.5,13.82C10.38,11.24 10.45,7.87 12.68,5.3C11.39,4.28 9.81,3.75 8.12,4.05C5.91,4.5 4.05,6.17 3.34,8.36C2.63,10.55 3.19,12.94 4.83,14.57C6.47,16.21 8.85,16.78 11.05,16.07C11.33,16 11.62,15.95 11.9,15.9C11.53,15.33 11.25,14.68 11.09,14C10.23,10.82 11.7,7.5 14.5,5.8C15.45,5.23 16.5,4.96 17.55,5C17.84,2.92 15.15,2 12,2Z"/></svg>
+        <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5V2.5H11V4.5H12M18.6,6.5L19.8,5.3L18.4,3.9L17.2,5.1L18.6,6.5M20.5,11H22.5V12H20.5V11M17.2,18.9L18.4,20.1L19.8,18.7L18.6,17.5L17.2,18.9M12,20.5V22.5H13V20.5H12M5.4,17.5L4.2,18.7L2.8,17.3L4,16.1L5.4,17.5M3.5,12H1.5V11H3.5V12M6.8,5.1L5.6,3.9L4.2,5.3L5.4,6.5L6.8,5.1Z"/></svg>
+    </div>
+
+    <main class="container">
+        <!-- BANNER -->
+        <div class="tool-banner">
+            <a href="https://www.youtube.com/@CronicasEstelaress" target="_blank" rel="noopener noreferrer">
+                <img class="tool-banner-image" src="https://raw.githubusercontent.com/marcosbernardo2802/portal/main/images/baner-app.png" alt="Banner Crônicas Estelares">
+            </a>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="content-card">
+            <h1><i class="fas fa-satellite-dish"></i> Central de Comunicações</h1>
+            <p style="text-align: center; margin-bottom: 2rem; opacity: 0.8;">Estabeleça contato direto com a ponte de comando da frota.</p>
+
+            <!-- BOAS VINDAS DA TRIPULAÇÃO -->
+            <div class="lore-box">
+                <div class="lore-msg">
+                    <div class="lore-icon nyx-icon shrink-0"><i class="fas fa-user-astronaut"></i></div>
+                    <div>
+                        <strong style="color: var(--color-nyx);">Capitã Nyx Solares:</strong>
+                        <p class="text-sm opacity-90 mt-1">"Olá, viajante das estrelas! Que alegria ter você aqui. Envie sua mensagem, seja para propor parcerias, compartilhar uma ideia incrível ou apenas para dar um alô para a tripulação!"</p>
+                    </div>
+                </div>
+                <div class="lore-msg">
+                    <div class="lore-icon marcos-icon shrink-0"><i class="fas fa-user-cog"></i></div>
+                    <div>
+                        <strong style="color: var(--color-primary);">Imediato Marcos Silva:</strong>
+                        <p class="text-sm opacity-90 mt-1">"Seja bem-vindo. Para reporte de anomalias nos sistemas do portal ou necessidades de suporte técnico, selecione a opção adequada abaixo. Seremos diretos e objetivos na resolução do seu problema."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-box" id="form-container">
+                <form id="contato-form" class="space-y-5">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label"><span><span class="required-star">*</span> Nome e patente</span></label>
+                            <input type="text" id="contato-nome" required placeholder="Ex: Capitã Nyx Solares" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label"><span><span class="required-star">*</span> E-mail para Retorno</span></label>
+                            <input type="email" id="contato-email" required placeholder="Ex: contato@galaxia.com" class="form-input">
+                        </div>
+                        
+                        <div>
+                            <label class="form-label"><span><span class="required-star">*</span> Destinatário</span></label>
+                            <select id="contato-destinatario" required class="form-input" style="appearance: auto; cursor: pointer;">
+                                <option value="" disabled selected>Para quem é a mensagem?</option>
+                                <option value="Capitã Nyx Solares">Capitã Nyx Solares</option>
+                                <option value="Imediato Marcos Silva">Imediato Marcos Silva</option>
+                                <option value="Toda a Tripulação">Toda a Tripulação / Comando Geral</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label"><span><span class="required-star">*</span> Assunto da Transmissão</span></label>
+                            <select id="contato-assunto" required class="form-input" style="appearance: auto; cursor: pointer;">
+                                <option value="" disabled selected>Selecione o canal...</option>
+                                <option value="Dúvidas Gerais">Dúvidas Gerais</option>
+                                <option value="Sugestões e Feedback">Sugestões e Feedback</option>
+                                <option value="Parcerias Comerciais">Parcerias Comerciais</option>
+                                <option value="Parceria entre canais">Parceria entre canais</option>
+                                <option value="Suporte Técnico">Suporte Técnico / Relatar Erro</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                            <!-- Campo dinâmico para "Outros" -->
+                            <input type="text" id="contato-assunto-outro" class="form-input hidden mt-3" placeholder="Por favor, especifique o assunto...">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label"><span><span class="required-star">*</span> Mensagem</span></label>
+                        <textarea id="contato-mensagem" required placeholder="Digite sua mensagem aqui. Seja claro e objetivo para que possamos ajudar da melhor forma!" class="form-input" style="min-height: 180px; resize: vertical;"></textarea>
+                    </div>
+
+                    <div class="flex items-start gap-3 mt-4 mb-2">
+                        <input type="checkbox" id="terms-check" required class="custom-checkbox mt-1 shrink-0 cursor-pointer">
+                        <label for="terms-check" style="font-size: 0.85rem; font-weight: 400; opacity: 0.9; cursor: pointer; display: block;">
+                            <span class="required-star">*</span> Confirmo que as informações fornecidas são autênticas e concordo em ser contatado(a) pela equipe Crônicas Estelares através do e-mail informado.
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn-submit mt-6 w-full md:w-auto">
+                        <i class="fas fa-paper-plane"></i> <span id="btn-text">Enviar Transmissão</span>
+                        <div id="btn-spinner" class="spinner hidden"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- TELA DE SUCESSO -->
+            <div id="success-msg" class="hidden data-box text-center py-10">
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                <h2 style="border: none; margin-top: 0; color: var(--color-primary);">Transmissão Recebida!</h2>
+                <p style="opacity: 0.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+                    Sua mensagem foi gravada nos terminais da nave principal com sucesso. A Capitã Nyx Solares ou o Imediato Marcos analisarão os dados e retornarão o contato pelo canal seguro em breve.
+                </p>
+                <button onclick="resetForm()" class="btn-submit mx-auto" style="width: auto; padding: 0.8rem 2rem;">
+                    <i class="fas fa-undo"></i> Nova Transmissão
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div style="background: rgba(0,0,0,0.2); border: 1px dashed var(--color-card-border); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: inline-block;">
+                <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><i class="fas fa-heart" style="color: var(--color-secondary);"></i> Apoie a Frota Solares (Meta do PC Novo) via Pix:</p>
+                <code style="color: var(--color-primary); font-weight: 700; user-select: all;">cronicasestelares.oficial@gmail.com</code>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://www.youtube.com/channel/UCSI73DwupK9w8SLPESX1DNw/join" target="_blank" class="footer-link" title="Seja Membro Oficial">
+                    <i class="fas fa-medal" style="font-size: 1.2rem; color: var(--color-highlight);"></i>
+                    <span>Alistamento</span>
+                </a>
+                <a href="https://www.youtube.com/@CronicasEstelaress" target="_blank" class="footer-link">
+                    <i class="fab fa-youtube" style="font-size: 1.2rem; color: red;"></i>
+                    <span>Canal no YouTube</span>
+                </a>
+                <a href="https://cronicasestelares.vercel.app/" target="_blank" class="footer-link">
+                    <i class="fas fa-rocket" style="color: var(--color-primary);"></i>
+                    <span>Ferramentas da Frota</span>
+                </a>
+            </div>
+            <p class="copyright-text">&copy; <span id="current-year">2026</span> Crônicas Estelares. Sistemas desenvolvidos pelo Comandante Marcos.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Scripts e Lógica Principal -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuração do Firebase
+        const isPreviewEnv = typeof __firebase_config !== 'undefined';
+        let firebaseConfig;
+
+        if (isPreviewEnv) {
+            firebaseConfig = JSON.parse(__firebase_config);
+        } else {
+            // CHAVES REAIS
+            firebaseConfig = {
+                apiKey: "AIzaSyAB-Zv-Mf_75xBIICIVVjjseIkoJ0L1UIg",
+                authDomain: "historias-dos-usuarios.firebaseapp.com",
+                projectId: "historias-dos-usuarios",
+                storageBucket: "historias-dos-usuarios.firebasestorage.app",
+                messagingSenderId: "889012228849",
+                appId: "1:889012228849:web:cd9366d6a9234977928f50",
+                measurementId: "G-ZR129FN05S"
+            };
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+
+        async function initAuth() {
+            try {
+                await setPersistence(auth, inMemoryPersistence);
+                if (isPreviewEnv && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) { console.error("Falha na ignição do Auth:", error); }
+        }
+
+        onAuthStateChanged(auth, (user) => { currentUser = user; });
+        initAuth();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Atualizar ano
+            const currentYearEl = document.getElementById('current-year');
+            if (currentYearEl) {
+                currentYearEl.textContent = new Date().getFullYear();
+            }
+
+            // Lógica do Tema
+            const themeBtn = document.getElementById('theme-toggle');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    const isLight = document.body.classList.toggle('light-theme');
+                    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+                });
+            }
+
+            // Aplicar tema salvo
+            const storedTheme = localStorage.getItem('theme');
+            if (storedTheme === 'light') {
+                document.body.classList.add('light-theme');
+            } else if (!storedTheme && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.body.classList.add('light-theme');
+            }
+
+            // Lógica do Campo "Outros" no Assunto
+            const selectAssunto = document.getElementById('contato-assunto');
+            const inputOutroAssunto = document.getElementById('contato-assunto-outro');
+
+            if (selectAssunto && inputOutroAssunto) {
+                selectAssunto.addEventListener('change', (e) => {
+                    if (e.target.value === 'Outros') {
+                        inputOutroAssunto.classList.remove('hidden');
+                        inputOutroAssunto.required = true;
+                        inputOutroAssunto.focus();
+                    } else {
+                        inputOutroAssunto.classList.add('hidden');
+                        inputOutroAssunto.required = false;
+                        inputOutroAssunto.value = ''; // Limpa os registos se mudar de ideias
+                    }
+                });
+            }
+
+            // Envio do Formulário de Contato
+            const form = document.getElementById('contato-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+            const formContainer = document.getElementById('form-container');
+            const successMsg = document.getElementById('success-msg');
+
+            function resetBotao() {
+                if (submitBtn) submitBtn.disabled = false;
+                if (btnText) btnText.textContent = "Enviar Transmissão";
+                if (btnSpinner) btnSpinner.classList.add('hidden');
+            }
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    if (submitBtn) submitBtn.disabled = true;
+                    if (btnText) btnText.textContent = "Transmitindo...";
+                    if (btnSpinner) btnSpinner.classList.remove('hidden');
+
+                    try {
+                        if (!currentUser && !isPreviewEnv) {
+                            await setPersistence(auth, inMemoryPersistence);
+                            const cred = await signInAnonymously(auth);
+                            currentUser = cred.user;
+                        }
+                    } catch (authError) {
+                        console.error("Erro Auth:", authError);
+                        alert("Falha de comunicação. Verifique a conexão da nave.");
+                        resetBotao();
+                        return;
+                    }
+
+                    if (!currentUser) { 
+                        alert("Sistemas offline. Aguardando sinal..."); 
+                        resetBotao();
+                        return; 
+                    }
+
+                    const nome = document.getElementById('contato-nome').value;
+                    const email = document.getElementById('contato-email').value;
+                    const destinatario = document.getElementById('contato-destinatario').value;
+                    let assunto = document.getElementById('contato-assunto').value;
+                    
+                    // Se o assunto for 'Outros', capturamos o texto digitado pelo utilizador
+                    if (assunto === 'Outros') {
+                        const outroValor = document.getElementById('contato-assunto-outro').value;
+                        assunto = `Outros: ${outroValor}`;
+                    }
+                    
+                    const mensagem = document.getElementById('contato-mensagem').value;
+
+                    // PACOTE DE DADOS NUMERADO (Para ordem correta no Firebase)
+                    const formData = {
+                        "01_remetente": nome,
+                        "02_email": email,
+                        "03_destinatario": destinatario,
+                        "04_assunto": assunto,
+                        "05_mensagem": mensagem,
+                        "06_timestamp": serverTimestamp(),
+                        "07_uid": currentUser.uid
+                    };
+
+                    try {
+                        let colRef;
+                        if (isPreviewEnv) {
+                            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                            // Coleção atualizada para contato
+                            colRef = collection(db, 'artifacts', appId, 'public', 'data', 'mensagens_contato');
+                        } else {
+                            // Coleção atualizada para contato no banco real
+                            colRef = collection(db, 'mensagens_contato');
+                        }
+                        
+                        await addDoc(colRef, formData);
+
+                        if (formContainer) formContainer.classList.add('hidden');
+                        if (successMsg) successMsg.classList.remove('hidden');
+                        form.reset();
+                        
+                    } catch (error) {
+                        console.error("Erro na transmissão:", error);
+                        alert("Interferência espacial. Falha ao enviar a mensagem para a base de dados.");
+                    } finally {
+                        resetBotao();
+                    }
+                });
+            }
+        });
+
+        // Função global de reinício
+        window.resetForm = () => {
+            const successMsg = document.getElementById('success-msg');
+            const formContainer = document.getElementById('form-container');
+            const inputOutroAssunto = document.getElementById('contato-assunto-outro');
+            
+            if (successMsg) successMsg.classList.add('hidden');
+            if (formContainer) formContainer.classList.remove('hidden');
+            
+            if (inputOutroAssunto) {
+                inputOutroAssunto.classList.add('hidden');
+                inputOutroAssunto.required = false;
+            }
+            
+            const form = document.getElementById('contato-form');
+            if (form) form.reset();
+        };
+    </script>
+</body>
+</html>
